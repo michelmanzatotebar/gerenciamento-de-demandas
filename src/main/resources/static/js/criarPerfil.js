@@ -1,6 +1,20 @@
+const nomeInput = document.getElementById('nome');
+const localInput = document.getElementById('local');
+
+const mostrarAvisoCampo = (campo) => {
+  campo.setCustomValidity('Preencha este campo');
+  campo.reportValidity();
+  campo.setCustomValidity('');
+  campo.focus();
+};
+
+[nomeInput, localInput].forEach((campo) => {
+  campo.addEventListener('input', () => campo.setCustomValidity(''));
+});
+
 document.getElementById('btnCriarPerfil').addEventListener('click', async () => {
-  const nome = document.getElementById('nome').value.trim();
-  const local = document.getElementById('local').value.trim();
+  const nome = nomeInput.value.trim();
+  const local = localInput.value.trim();
   const statusEl = document.querySelector('input[name="status"]:checked');
   const status = statusEl ? statusEl.value : null;
   const msgErro = document.getElementById('msg-erro');
@@ -8,12 +22,12 @@ document.getElementById('btnCriarPerfil').addEventListener('click', async () => 
   msgErro.textContent = '';
 
   if (!nome) {
-    msgErro.textContent = 'Nome é obrigatório';
+    mostrarAvisoCampo(nomeInput);
     return;
   }
 
   if (!local) {
-    msgErro.textContent = 'Local é obrigatório';
+    mostrarAvisoCampo(localInput);
     return;
   }
 

@@ -1,7 +1,9 @@
 package com.michel.gerenciamento.demandas.controllers;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -44,5 +46,15 @@ class PerfilControllerTest {
         mockMvc.perform(get("/api/perfis"))
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(content().string(containsString("sem conexao com banco")));
+    }
+
+    @Test
+    void excluirPerfilQuandoExistente() throws Exception {
+        when(perfilRepository.existsById(1L)).thenReturn(true);
+        doNothing().when(perfilRepository).deleteById(1L);
+
+        mockMvc.perform(delete("/api/perfis/1"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Perfil removido com sucesso")));
     }
 }
